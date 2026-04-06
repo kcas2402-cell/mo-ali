@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access - Shop Trendly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body {
+            margin: 0; padding: 0;
+            background: #0D1117; /* Deep Navy Dark Mode */
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            color: #FFFFFF;
+        }
+        .login-container {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 100%; max-width: 450px;
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.5); /* Neon Blue Border */
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); /* Neon Blue Glow */
+        }
+        .logo-area { text-align: center; margin-bottom: 2rem; }
+        .logo-area h1 { margin: 0; color: #FFFFFF; font-weight: 800; font-size: 2.2rem; filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5)); }
+        .toggle-btns { display: flex; margin-bottom: 2rem; border-bottom: 1px solid rgba(59, 130, 246, 0.2); }
+        .toggle-btns button {
+            flex: 1; padding: 1rem 0; background: transparent; border: none;
+            font-size: 1rem; color: rgba(255, 255, 255, 0.5); cursor: pointer; transition: 0.3s;
+            font-weight: 600; outline: none;
+        }
+        .toggle-btns button.active {
+            color: #FFFFFF; border-bottom: 3px solid #3B82F6;
+        }
+        form { display: flex; flex-direction: column; gap: 1.2rem; }
+        .input-group { position: relative; }
+        .input-group input {
+            width: 100%; padding: 1.1rem; border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05); font-size: 1rem; color: #FFFFFF; outline: none; transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #3B82F6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+        .eye-icon {
+            position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+            cursor: pointer; color: rgba(255, 255, 255, 0.5); user-select: none;
+        }
+        .remember-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
+        .auth-btn {
+            background: #3B82F6; color: #FFFFFF; padding: 1.1rem; border: none; border-radius: 10px;
+            font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: 0.3s; margin-top: 1rem;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .auth-btn:hover { background: #2563EB; transform: translateY(-2px); box-shadow: 0 0 25px rgba(59, 130, 246, 0.6); }
+        .social-divider {
+            text-align: center; margin: 2rem 0; position: relative; color: rgba(255, 255, 255, 0.4); font-size: 0.85rem;
+        }
+        .social-divider::before, .social-divider::after {
+            content: ''; position: absolute; top: 50%; width: 35%; height: 1px; background: rgba(59, 130, 246, 0.2);
+        }
+        .social-divider::before { left: 0; }
+        .social-divider::after { right: 0; }
+        .social-btns { display: flex; flex-direction: column; gap: 1rem; }
+        .social-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 0.9rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03); color: #FFFFFF; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .social-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(59, 130, 246, 0.4); }
+        #error-msg { color: #FF6B6B; font-size: 0.9rem; text-align: center; margin-bottom: 1rem; display: none; }
+        
+        @media (max-width: 500px) {
+            .login-container { padding: 2rem 1.5rem; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-area">
+            <h1 style="cursor: pointer;" onclick="window.location.href='index.html'">Shop Trendly</h1>
+            <p style="color: #94A3B8; margin-top: 0.5rem; font-size: 0.95rem;">Smart Login Gateway</p>
+        </div>
+        
+        <div class="toggle-btns">
+            <button id="btn-login" class="active">Login</button>
+            <button id="btn-signup">Create Account</button>
+        </div>
+
+        <div id="error-msg"></div>
+
+        <form id="auth-form">
+            <div class="input-group" id="group-name" style="display: none;">
+                <input type="text" id="fullname" placeholder="Full Name">
+            </div>
+            <div class="input-group">
+                <input type="text" id="email" placeholder="Email Address or Username" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+                <span class="eye-icon" id="toggle-pwd">👁️</span>
+            </div>
+            <div class="remember-row" id="remember-row">
+                <label style="cursor: pointer;"><input type="checkbox" id="remember-me"> Remember Me</label>
+                <a href="#" style="color: #3B82F6; text-decoration: none; font-weight: 600;">Forgot Password?</a>
+            </div>
+            <button type="submit" class="auth-btn" id="submit-btn" style="box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);">Sign In</button>
+        </form>
+
+        <div class="social-divider">Or continue with</div>
+
+        <div class="social-btns">
+            <button class="social-btn">
+                <img src="https://img.icons8.com/color/24/000000/google-logo.png" alt="Google"> Continue with Google
+            </button>
+            <button class="social-btn" style="background: transparent; border-color: #1877f2; color: #FFFFFF;">
+                <img src="https://img.icons8.com/fluent/24/000000/facebook-new.png" alt="FB"> Continue with Facebook
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const btnLogin = document.getElementById('btn-login');
+        const btnSignup = document.getElementById('btn-signup');
+        const form = document.getElementById('auth-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const groupName = document.getElementById('group-name');
+        const rememberRow = document.getElementById('remember-row');
+        const togglePwd = document.getElementById('toggle-pwd');
+        const pwdInput = document.getElementById('password');
+        const errorMsg = document.getElementById('error-msg');
+        
+        let isLogin = true;
+
+        btnLogin.addEventListener('click', () => {
+            isLogin = true;
+            btnLogin.classList.add('active');
+            btnSignup.classList.remove('active');
+            groupName.style.display = 'none';
+            rememberRow.style.display = 'flex';
+            submitBtn.innerText = 'Sign In';
+            errorMsg.style.display = 'none';
+        });
+
+        btnSignup.addEventListener('click', () => {
+            isLogin = false;
+            btnSignup.classList.add('active');
+            btnLogin.classList.remove('active');
+            groupName.style.display = 'block';
+            rememberRow.style.display = 'none';
+            submitBtn.innerText = 'Create Account';
+            errorMsg.style.display = 'none';
+        });
+
+        togglePwd.addEventListener('click', () => {
+            if(pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                togglePwd.innerText = '👁️‍🗨️';
+            } else {
+                pwdInput.type = 'password';
+                togglePwd.innerText = '👁️';
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const pwd = pwdInput.value;
+            
+            errorMsg.style.display = 'none';
+
+            // Email validation logic
+            if(!isLogin && !email.includes('@')) {
+                errorMsg.innerText = 'Invalid email format detected.';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Password length validation
+            if(pwd.length < 6) {
+                errorMsg.innerText = 'Password too short (min 6 characters required).';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Master Admin Check — Synchronized with admin.html guard
+            if(isLogin && email === 'Admin_Trendly' && pwd === 'Trendly#2026') {
+                localStorage.setItem('isAdmin', 'true'); // NEW: Enables the Gear Admin Link
+                sessionStorage.setItem('isAdminLoggedIn', 'true');
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            // Customer Session Handlers
+            sessionStorage.setItem('customerSession', 'active');
+            localStorage.setItem('customerEmail', email); 
+            
+            // Redirect to home or wishlist
+            alert('Welcome into the inner circle! Redirecting you into Shop Trendly...');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

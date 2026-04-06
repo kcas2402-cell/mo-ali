@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Trendly - Your Premium Men's Fashion Destination</title>
+    <meta name="description" content="Discover curated men's styles including Classic, Casual, Sporty, Formal, and Street Style handpicked from Amazon.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="announcement-bar" style="display: none;"></div>
+
+    <header>
+        <div class="header-top">
+            <a href="index.html" class="logo-link">
+                <!-- SVG-primary logo implementation with PNG fallback -->
+                <picture>
+                    <source srcset="logo.svg" type="image/svg+xml">
+                    <img src="logo.png" class="main-logo" alt="Shop Trendly Premium Logo">
+                </picture>
+            </a>
+            
+            <div class="header-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="global-search" data-i18n-placeholder="globalSearchPh" placeholder="Search styles & products…">
+                <button id="clear-search" class="clear-btn" style="display: none;">&times;</button>
+            </div>
+            
+            <div class="controls">
+                <!-- Profile Link (👤) - The Exclusive Smart Login Gateway -->
+                <a href="login.html" id="user-profile-btn" data-i18n-title="profileLoginTitle" title="Sign in" style="text-decoration: none; margin-right: 1.5rem; font-size: 1.5rem; color: var(--text-primary);">👤</a>
+                
+                <!-- Gear Icon (⚙️) - Visual Menu Only (No Login Logic) -->
+                <div class="gear-container" style="position: relative; margin-right: 1.5rem;">
+                    <a href="javascript:void(0)" id="gear-icon-trigger" style="text-decoration: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary);">⚙️</a>
+                    <div class="gear-dropdown" id="gear-menu">
+                        <a href="#" id="theme-toggle" data-i18n="themeToggle">Toggle theme</a>
+                        <a href="profile.html" id="account-settings" data-i18n="accountSettings">Account settings</a>
+                    </div>
+                </div>
+                
+                <!-- Language Toggle -->
+                <button type="button" id="lang-toggle">العربية</button>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li class="has-mega-menu">
+                    <a href="#" onclick="scrollToSection('section-tshirts', event)">
+                        <span data-i18n="catTops">T-Shirts</span>
+                        <svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l6 2v5h-3v11h-12v-11h-3v-5l6-2z"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <ul class="mega-sublist">
+                            <li><a href="#" onclick="filterCategory('Oversized Tees', event)" data-i18n="subOversized">Oversized Tees</a></li>
+                            <li><a href="#" onclick="filterCategory('Graphic Tees', event)" data-i18n="subGraphic">Graphic Tees</a></li>
+                            <li><a href="#" onclick="filterCategory('Heavyweight Boxy', event)" data-i18n="subHeavy">Heavyweight Boxy</a></li>
+                            <li><a href="#" onclick="filterCategory('Polos', event)" data-i18n="subPolos">Premium Polos</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega-menu">
+                    <a href="#" onclick="scrollToSection('section-bottoms', event)">
+                        <span data-i18n="catBottoms">Bottoms</span>
+                        <svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l1 18h8l1-18h-10zm3 0v18m4-18v18"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <ul class="mega-sublist">
+                            <li><a href="#" onclick="filterCategory('Cargo', event)" data-i18n="subCargo">Cargo Pants</a></li>
+                            <li><a href="#" onclick="filterCategory('Jeans', event)" data-i18n="subJeans">Relaxed Jeans</a></li>
+                            <li><a href="#" onclick="filterCategory('Chinos', event)" data-i18n="subChinos">Tailored Chinos</a></li>
+                            <li><a href="#" onclick="filterCategory('Shorts', event)" data-i18n="subShorts">Casual Shorts</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega-menu">
+                    <a href="#" onclick="scrollToSection('section-outerwear', event)">
+                        <span data-i18n="catShirts">Shirts</span>
+                        <svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-4 3v13h8v-13l-4-3zm-6 6l2-2m10 2l-2-2m-2 7h.01"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <ul class="mega-sublist">
+                            <li><a href="#" onclick="filterCategory('Linen', event)" data-i18n="subLinen">Linen Shirts</a></li>
+                            <li><a href="#" onclick="filterCategory('Oxford', event)" data-i18n="subOxford">Oxford Shirts</a></li>
+                            <li><a href="#" onclick="filterCategory('Flannel', event)" data-i18n="subFlannel">Flannel Shirts</a></li>
+                            <li><a href="#" onclick="filterCategory('Short Sleeve', event)" data-i18n="subShortSleeve">Short Sleeve</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega-menu">
+                    <a href="#" onclick="scrollToSection('section-outerwear', event)">
+                        <span data-i18n="catOuterwear">Outerwear</span>
+                        <svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l8-3 8 3v12l-8 3-8-3V6z m8-3v18"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <ul class="mega-sublist">
+                            <li><a href="#" onclick="filterCategory('Puffer', event)" data-i18n="subPuffer">Puffer Jackets</a></li>
+                            <li><a href="#" onclick="filterCategory('Trench', event)" data-i18n="subTrench">Trench Coats</a></li>
+                            <li><a href="#" onclick="filterCategory('Varsity', event)" data-i18n="subVarsity">Varsity Jackets</a></li>
+                            <li><a href="#" onclick="filterCategory('Vests', event)" data-i18n="subVests">Padded Vests</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega-menu">
+                    <a href="#" onclick="scrollToSection('section-accessories', event)">
+                        <span data-i18n="catAccessories">Accessories</span>
+                        <svg class="nav-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 5V2m0 20v-3M12 5L10 2h4l-2 3zm0 14l-2 3h4l-2-3z"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <ul class="mega-sublist">
+                            <li><a href="#" onclick="filterCategory('Watches', event)" data-i18n="subWatches">Classic Watches</a></li>
+                            <li><a href="#" onclick="filterCategory('Shades', event)" data-i18n="subShades">Retro Shades</a></li>
+                            <li><a href="#" onclick="filterCategory('Caps', event)" data-i18n="subCaps">Streetwear Caps</a></li>
+                            <li><a href="#" onclick="filterCategory('Leather Goods', event)" data-i18n="subLeather">Leather Goods</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="background-color: var(--bg-primary); padding-bottom: 80px;">
+        <section class="hero">
+            <h1 data-i18n="heroTitle">Choose Your Style</h1>
+            <p data-i18n="heroSub">Curated men's fashion. Exceptional quality. Handpicked from Amazon.</p>
+        </section>
+
+        <!-- Style Navigation Hub removed as requested -->
+
+        <!-- Section 1 -->
+        <section id="section-offers" class="container" style="padding-top: 4rem;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 2rem;">
+                <h2 class="section-h2" data-i18n="secOffers">Special Offers</h2>
+                <div class="view-toggles" data-target="grid-offers" role="toolbar" data-i18n-aria-label="viewToolbarAria" aria-label="Product layout">
+                    <button type="button" class="view-btn" data-view="list" data-i18n-title="viewListTitle" data-i18n-aria-label="viewListTitle" title="List view" aria-label="List view">&#9776;</button>
+                    <button type="button" class="view-btn active" data-view="standard" data-i18n-title="viewStandardTitle" data-i18n-aria-label="viewStandardTitle" title="Standard grid" aria-label="Standard grid">&#9868;</button>
+                    <button type="button" class="view-btn" data-view="dense" data-i18n-title="viewDenseTitle" data-i18n-aria-label="viewDenseTitle" title="Dense grid" aria-label="Dense grid">&#9638;</button>
+                </div>
+            </div>
+            <div class="grid view-standard" id="grid-offers"></div>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="section-tshirts" class="container" style="padding-top: 4rem;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 2rem;">
+                <h2 class="section-h2" data-i18n="secTshirts">T-Shirts</h2>
+                <div class="view-toggles" data-target="grid-tshirts" role="toolbar" data-i18n-aria-label="viewToolbarAria" aria-label="Product layout">
+                    <button type="button" class="view-btn" data-view="list" data-i18n-title="viewListTitle" data-i18n-aria-label="viewListTitle" title="List view" aria-label="List view">&#9776;</button>
+                    <button type="button" class="view-btn active" data-view="standard" data-i18n-title="viewStandardTitle" data-i18n-aria-label="viewStandardTitle" title="Standard grid" aria-label="Standard grid">&#9868;</button>
+                    <button type="button" class="view-btn" data-view="dense" data-i18n-title="viewDenseTitle" data-i18n-aria-label="viewDenseTitle" title="Dense grid" aria-label="Dense grid">&#9638;</button>
+                </div>
+            </div>
+            <div class="grid view-standard" id="grid-tshirts"></div>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="section-bottoms" class="container" style="padding-top: 4rem;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 2rem;">
+                <h2 class="section-h2" data-i18n="secBottoms">Bottoms</h2>
+                <div class="view-toggles" data-target="grid-bottoms" role="toolbar" data-i18n-aria-label="viewToolbarAria" aria-label="Product layout">
+                    <button type="button" class="view-btn" data-view="list" data-i18n-title="viewListTitle" data-i18n-aria-label="viewListTitle" title="List view" aria-label="List view">&#9776;</button>
+                    <button type="button" class="view-btn active" data-view="standard" data-i18n-title="viewStandardTitle" data-i18n-aria-label="viewStandardTitle" title="Standard grid" aria-label="Standard grid">&#9868;</button>
+                    <button type="button" class="view-btn" data-view="dense" data-i18n-title="viewDenseTitle" data-i18n-aria-label="viewDenseTitle" title="Dense grid" aria-label="Dense grid">&#9638;</button>
+                </div>
+            </div>
+            <div class="grid view-standard" id="grid-bottoms"></div>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="section-outerwear" class="container" style="padding-top: 4rem;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 2rem;">
+                <h2 class="section-h2" data-i18n="secOuterwear">Shirts &amp; Outerwear</h2>
+                <div class="view-toggles" data-target="grid-outerwear" role="toolbar" data-i18n-aria-label="viewToolbarAria" aria-label="Product layout">
+                    <button type="button" class="view-btn" data-view="list" data-i18n-title="viewListTitle" data-i18n-aria-label="viewListTitle" title="List view" aria-label="List view">&#9776;</button>
+                    <button type="button" class="view-btn active" data-view="standard" data-i18n-title="viewStandardTitle" data-i18n-aria-label="viewStandardTitle" title="Standard grid" aria-label="Standard grid">&#9868;</button>
+                    <button type="button" class="view-btn" data-view="dense" data-i18n-title="viewDenseTitle" data-i18n-aria-label="viewDenseTitle" title="Dense grid" aria-label="Dense grid">&#9638;</button>
+                </div>
+            </div>
+            <div class="grid view-standard" id="grid-outerwear"></div>
+        </section>
+
+        <!-- Section 5 -->
+        <section id="section-accessories" class="container" style="padding-top: 4rem; padding-bottom: 4rem;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 2rem;">
+                <h2 class="section-h2" data-i18n="secAccessories">Accessories</h2>
+                <div class="view-toggles" data-target="grid-accessories" role="toolbar" data-i18n-aria-label="viewToolbarAria" aria-label="Product layout">
+                    <button type="button" class="view-btn" data-view="list" data-i18n-title="viewListTitle" data-i18n-aria-label="viewListTitle" title="List view" aria-label="List view">&#9776;</button>
+                    <button type="button" class="view-btn active" data-view="standard" data-i18n-title="viewStandardTitle" data-i18n-aria-label="viewStandardTitle" title="Standard grid" aria-label="Standard grid">&#9868;</button>
+                    <button type="button" class="view-btn" data-view="dense" data-i18n-title="viewDenseTitle" data-i18n-aria-label="viewDenseTitle" title="Dense grid" aria-label="Dense grid">&#9638;</button>
+                </div>
+            </div>
+            <div class="grid view-standard" id="grid-accessories"></div>
+        </section>
+
+        <!-- Section 6: Master Collection (All Products) -->
+        <section id="section-all-products" class="container" style="padding-top: 4rem; padding-bottom: 6rem;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 2rem;">
+                <h2 class="section-h2" style="font-weight: 800; letter-spacing: 1px;" data-i18n="secAllProducts">Explore the full collection</h2>
+                <div class="view-toggles" data-target="grid-all-products" role="toolbar" data-i18n-aria-label="viewToolbarAria" aria-label="Product layout">
+                    <button type="button" class="view-btn" data-view="list" data-i18n-title="viewListTitle" data-i18n-aria-label="viewListTitle" title="List view" aria-label="List view">&#9776;</button>
+                    <button type="button" class="view-btn active" data-view="standard" data-i18n-title="viewStandardTitle" data-i18n-aria-label="viewStandardTitle" title="Standard grid" aria-label="Standard grid">&#9868;</button>
+                    <button type="button" class="view-btn" data-view="dense" data-i18n-title="viewDenseTitle" data-i18n-aria-label="viewDenseTitle" title="Dense grid" aria-label="Dense grid">&#9638;</button>
+                </div>
+            </div>
+            <div class="grid view-standard" id="grid-all-products"></div>
+        </section>
+    </main>
+
+    <footer>
+        <h2>Shop Trendly</h2>
+        <p>&copy; 2026 Shop Trendly. All rights reserved.</p>
+    </footer>
+
+    <!-- 🏙️ PRODUCT QUICK-VIEW MODAL -->
+    <div id="product-modal" class="modal-backdrop" onclick="closeModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-gallery">
+                    <img id="modal-main-img" src="" alt="Main preview" data-i18n-alt="modalMainAlt">
+                    <div id="modal-gallery-thumbs" class="gallery-thumbs">
+                        <!-- Dynamic Thumbnails Here -->
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title">---</h2>
+                    <p id="modal-price" class="price">---</p>
+                    <div id="modal-desc" class="modal-desc" data-i18n="modalDesc">Distinct, modern design crafted for comfort and durability. Premium materials built to last.</div>
+                    <a id="modal-buy-btn" href="#" target="_blank" rel="noopener" referrerpolicy="origin" class="btn btn-accent btn-glow" data-i18n="modalBuyAmazon">🛒 Shop on Amazon</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

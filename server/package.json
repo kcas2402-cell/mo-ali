@@ -1,0 +1,14 @@
+{
+  "name": "shop-trendly-server",
+  "version": "1.0.0",
+  "description": "Backend server for Shop Trendly affiliate store",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.4",
+    "sqlite3": "^5.1.6"
+  }
+}

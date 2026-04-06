@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Products - Shop Trendly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Shop Trendly</a>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-i18n="home">Home</a></li>
+                <li><a href="style.html" class="active" data-i18n="styles">Styles</a></li>
+            </ul>
+        </nav>
+        <div class="controls">
+            <button id="theme-toggle">🌙</button>
+            <button id="lang-toggle">عربي</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="padding: 3rem 5%; background: linear-gradient(135deg, var(--clr-dark-gray) 0%, #000 100%); border-radius: 0;">
+            <h1 id="style-title">Classic Style</h1>
+            <p>Explore our full collection for this style</p>
+        </section>
+
+        <section class="container" style="margin-top: 3rem;">
+            <div class="grid" id="style-products-grid">
+                <!-- Product 1 -->
+                <div class="card">
+                    <div class="card-img-wrapper" onclick="window.location.href='product.html'">
+                        <img src="C:/Users/HP/.gemini/antigravity/brain/14c65f6c-9796-4e71-acfc-15a7fb2704fe/classic_style_1775340498219.png" alt="Classic Product">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Classic Wool Coat</h3>
+                        <p class="price">$140.00</p>
+                        <p style="margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                            Elegant winter coat, perfect for formal occasions. <br>
+                            معطف صوف أنيق، مثالي للمناسبات الرسمية.
+                        </p>
+                        <a href="https://amazon.com" target="_blank" class="btn btn-accent" data-i18n="buyNow">Buy Now</a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="card">
+                    <span class="badge" style="background:#4CAF50;">Deals</span>
+                    <div class="card-img-wrapper" onclick="window.location.href='product.html'">
+                        <img src="C:/Users/HP/.gemini/antigravity/brain/14c65f6c-9796-4e71-acfc-15a7fb2704fe/classic_style_1775340498219.png" alt="Classic Product">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Leather Oxford Shoes</h3>
+                        <p class="price">$89.00 <span style="text-decoration:line-through; font-size:0.9rem; color:#888;">$120.00</span></p>
+                        <p style="margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                            Genuine leather, premium comfort. <br>
+                            جلد أصلي، راحة استثنائية.
+                        </p>
+                        <a href="https://amazon.com" target="_blank" class="btn btn-accent" data-i18n="buyNow">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h2>Shop Trendly</h2>
+        <p>&copy; 2026 Shop Trendly. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Simple logic to change title based on URL query param
+        const urlParams = new URLSearchParams(window.location.search);
+        const styleType = urlParams.get('type');
+        if(styleType) {
+            document.getElementById('style-title').innerText = styleType.charAt(0).toUpperCase() + styleType.slice(1) + ' Style';
+        }
+    </script>
+</body>
+</html>

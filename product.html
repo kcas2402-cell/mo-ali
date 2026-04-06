@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Shop Trendly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Shop Trendly</a>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-i18n="home">Home</a></li>
+                <li><a href="style.html" data-i18n="styles">Styles</a></li>
+            </ul>
+        </nav>
+        <div class="controls">
+            <button id="theme-toggle">🌙</button>
+            <button id="lang-toggle">عربي</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-single">
+            <div class="product-gallery">
+                <img src="images/placeholder-prod.png" alt="Product" id="main-image">
+                <div style="display: flex; gap: 1rem; margin-top: 1rem; overflow-x: auto;" id="gallery-thumbs">
+                    <!-- Gallery thumbs loaded dynamically -->
+                </div>
+            </div>
+            
+            <div class="product-info">
+                <h1 id="product-title">Loading...</h1>
+                <p class="price" id="product-price">---</p>
+                <div class="product-desc" id="product-desc">
+                    <p>Loading product details...</p>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <a id="buy-btn" href="#" target="_blank" rel="noopener" referrerpolicy="origin" class="btn btn-accent" style="font-size: 1.2rem; padding: 1rem 3rem; width: 100%; text-align: center; border-radius: 50px;">
+                        🛒 Shop on Amazon
+                    </a>
+                </div>
+                
+                <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-secondary); text-align: center;">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle;">
+                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3.5a.5.5 0 0 1-.5-.5v-3.5A.5.5 0 0 1 8 4z"/>
+                    </svg>
+                    Viewing through Shop Trendly
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <h2>Shop Trendly</h2>
+        <p>&copy; 2026 Shop Trendly. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Load product from URL parameter
+        async function loadProductPage() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = parseInt(params.get('id'), 10);
+            
+            if (!productId) {
+                document.getElementById('product-title').textContent = 'Product not found';
+                return;
+            }
+            
+            // Wait for app.js to load data
+            let retries = 0;
+            while (!window.shopProducts && retries < 10) {
+                await new Promise(r => setTimeout(r, 100));
+                retries++;
+            }
+            
+            if (!window.shopProducts) {
+                document.getElementById('product-title').textContent = 'Error loading products';
+                return;
+            }
+            
+            const product = window.shopProducts.find(p => p.id == productId);
+            
+            if (!product) {
+                document.getElementById('product-title').textContent = 'Product not found';
+                return;
+            }
+            
+            // Display product
+            document.getElementById('product-title').textContent = product.name;
+            
+            const sym = window.shopSettings?.currency || '$';
+            const priceStr = sym === 'EGP' ? `${product.price} ${sym}` : `${sym}${product.price}`;
+            document.getElementById('product-price').textContent = priceStr;
+            
+            document.getElementById('main-image').src = product.image || 'images/placeholder-prod.png';
+            document.getElementById('main-image').alt = product.name;
+            
+            // Gallery
+            const allImgs = [product.image, ...(product.gallery || [])].filter(img => img && img !== 'images/placeholder-prod.png');
+            const thumbsHtml = allImgs.map(img => `
+                <img src="${img}" alt="Gallery" 
+                     style="width: 80px; height: 80px; object-fit: cover; cursor: pointer; border-radius: 10px; border: 2px solid transparent; transition: all 0.3s;" 
+                     onclick="document.getElementById('main-image').src='${img}'; this.style.borderColor='var(--clr-primary)';" 
+                     onmouseout="this.style.borderColor='transparent';">
+            `).join('');
+            document.getElementById('gallery-thumbs').innerHTML = thumbsHtml || '';
+            
+            // Buy button
+            const buyBtn = document.getElementById('buy-btn');
+            buyBtn.href = product.link;
+            buyBtn.textContent = '🛒 Shop on Amazon';
+            
+            // Track click on Amazon
+            buyBtn.addEventListener('click', () => {
+                fetch(`/api/products/${productId}/click`, { method: 'POST' }).catch(() => {});
+            });
+            
+            // Description
+            document.getElementById('product-desc').innerHTML = `
+                <div>
+                    <strong>Category:</strong> ${product.category || 'General'}<br>
+                    <strong>Style:</strong> ${product.style || 'Not specified'}<br>
+                    ${product.isTrending ? '<span style="color: #10B981; font-weight: bold;">⭐ Trending</span><br>' : ''}
+                </div>
+            `;
+        }
+        
+        // Load when page is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadProductPage);
+        } else {
+            loadProductPage();
+        }
+    </script>
+</body>
+</html>

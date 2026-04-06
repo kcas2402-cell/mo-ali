@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My account — Shop Trendly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            margin: 0; padding: 0;
+            background: #0D1117; /* Deep Navy Dark Mode */
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+        .profile-container {
+            flex: 1;
+            display: flex; justify-content: center; align-items: center;
+            padding: 2rem;
+        }
+        .profile-card {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            max-width: 600px; width: 100%;
+            border-radius: 24px;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+            padding: 3rem;
+            text-align: center;
+        }
+        .profile-header { margin-bottom: 2.5rem; }
+        .avatar-glow {
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 2.5rem;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+            border: 3px solid rgba(255,255,255,0.1);
+        }
+        .profile-card h1 { font-size: 2rem; margin: 0; color: #FFFFFF; font-weight: 800; letter-spacing: 1px; }
+        .profile-card p { color: #94A3B8; margin-top: 0.5rem; font-size: 1.1rem; }
+        
+        .info-grid {
+            display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+            margin-top: 2rem; text-align: right;
+        }
+        .info-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            padding: 1.2rem; border-radius: 15px;
+            transition: 0.3s;
+        }
+        .info-item:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(59, 130, 246, 0.05);
+        }
+        .info-label { font-size: 0.85rem; color: #3B82F6; font-weight: 800; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .info-value { font-size: 1.1rem; color: #FFFFFF; font-weight: 600; }
+
+        .actions { margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; }
+        .btn {
+            padding: 1.1rem; border-radius: 12px; border: none;
+            font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.3s;
+            text-decoration: none; display: inline-block; text-align: center;
+        }
+        .btn-primary {
+            background: #3B82F6; color: #fff;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+        .btn-logout {
+            background: transparent; border: 1px solid #EF4444; color: #EF4444;
+        }
+        .btn-logout:hover { background: rgba(239, 68, 68, 0.1); }
+
+        .back-link {
+            position: absolute; top: 2rem; right: 2rem;
+            color: #94A3B8; text-decoration: none; font-weight: 600;
+            display: flex; align-items: center; gap: 8px;
+            transition: 0.3s;
+        }
+        .back-link:hover { color: #FFFFFF; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← العودة للمتجر</a>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="avatar-glow">👤</div>
+                <h1>إعدادات حسابي</h1>
+                <p>مرحباً بك في Shop Trendly</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">حسابك المسجل</div>
+                    <div class="info-value" id="disp-email">تحميل...</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">منتجات قمت بحفظها</div>
+                    <div class="info-value">0 منتج</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="index.html" class="btn btn-primary">اكتشف منتجات جديدة</a>
+                <button class="btn btn-logout" onclick="logoutCustomer()">تسجيل الخروج</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load customer data from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const email = localStorage.getItem('customerEmail') || 'غير مسجل';
+            document.getElementById('disp-email').textContent = email;
+            
+            // Security: If no customer email, maybe prompt to login
+            if (!localStorage.getItem('customerEmail')) {
+                alert('يرجى تسجيل الدخول لعرض بيانات حسابك.');
+                window.location.href = 'login.html';
+            }
+        });
+
+        function logoutCustomer() {
+            sessionStorage.removeItem('customerSession');
+            localStorage.removeItem('customerEmail');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
